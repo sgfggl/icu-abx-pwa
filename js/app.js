@@ -6,6 +6,7 @@ import {
   getDrugById,
   crclToRenalKey
 } from './data/index.js';
+import { PATHOGENS, PATHOGEN_CATEGORIES } from './data/pathogens.js';
 import {
   getFavorites,
   toggleFavorite,
@@ -28,10 +29,12 @@ import {
 } from './calculators.js';
 
 const state = {
-  tab: 'drugs', // 'drugs' | 'calc' | 'saved'
+  tab: 'drugs', // 'drugs' | 'pathogens' | 'calc' | 'saved'
   selectedDrugId: null,
   searchQuery: '',
   category: 'all',
+  pathogenQuery: '',
+  pathogenCategory: 'all',
   calcTab: 'renal', // 'renal' | 'hepatic'
   calcRenalInput: {
     sex: 'male',
@@ -838,6 +841,121 @@ function switchTab(tab) {
   render();
 }
 
+function renderPathogens() {
+  els.btnBack.classList.add('hidden');
+  els.headerTitle.textContent = '病原体治疗推荐';
+  els.headerSubtitle.textContent = '依据 IDSA 2024 及国内权威专家共识 · 点击药名直达调量';
+
+  const q = state.pathogenQuery.trim().toLowerCase();
+  const filtered = PATHOGENS.filter((p) => {
+    if (state.pathogenCategory !== 'all' && p.category !== state.pathogenCategory) {
+      return false;
+    }
+    if (!q) return true;
+    const hay = [p.name, p.englishName, p.keywords, p.firstLine, p.alternatives].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  els.main.innerHTML = `
+    <div class="search-box">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="pathogen-search-input" class="search-input" type="search" placeholder="搜病原体/缩写 (如 CRAB、CRE、NDM、MRSA、曲霉、毛霉、PJP)..." value="${escapeHtml(state.pathogenQuery)}" autocomplete="off" />
+      ${state.pathogenQuery ? '<button id="btn-clear-pathogen" class="search-clear" aria-label="清空">×</button>' : ''}
+    </div>
+
+    <div class="pills-row" id="pathogen-cat-pills">
+      ${PATHOGEN_CATEGORIES.map(
+        (c) => `<button class="cat-pill ${state.pathogenCategory === c.id ? 'active' : ''}" data-pcat="${c.id}">${c.label}</button>`
+      ).join('')}
+    </div>
+
+    <div class="section-label">
+      <span>${state.pathogenQuery ? '匹配病原体' : PATHOGEN_CATEGORIES.find((c) => c.id === state.pathogenCategory)?.label}</span>
+      <span>共 ${filtered.length} 类</span>
+    </div>
+
+    ${
+      filtered.length
+        ? filtered
+            .map((p) => {
+              const linkedDrugs = (p.drugIds || []).map((id) => getDrugById(id)).filter(Boolean);
+              return `
+          <article class="pathogen-card">
+            <div class="pathogen-header">
+              <div>
+                <h3 class="pathogen-name">${escapeHtml(p.name)}</h3>
+                <div class="drug-en">${escapeHtml(p.englishName)}</div>
+              </div>
+              <span class="badge badge-${p.urgency === 'danger' ? 'danger' : 'caution'}">${p.urgency === 'danger' ? '高危/MDRO' : '重点病原体'}</span>
+            </div>
+
+            <div class="dose-block dose-guide">
+              <span class="dose-tag">一线首选方案</span>
+              <div>${escapeHtml(p.firstLine)}</div>
+            </div>
+
+            <div class="dose-block dose-nmpa">
+              <span class="dose-tag">备选 / 联合 / 降阶梯</span>
+              <div>${escapeHtml(p.alternatives)}</div>
+            </div>
+
+            <div class="pathogen-pitfall">${escapeHtml(p.pitfalls)}</div>
+
+            ${
+              linkedDrugs.length
+                ? `
+              <div class="drug-link-row">
+                <span style="font-size:11.5px;color:var(--text-subtle);align-self:center;margin-right:2px;">查肝肾剂量 →</span>
+                ${linkedDrugs
+                  .map((d) => `<button class="drug-link-chip" data-open-drug="${d.id}">${escapeHtml(d.name)}</button>`)
+                  .join('')}
+              </div>
+            `
+                : ''
+            }
+
+            <div class="pathogen-refs">依据：${escapeHtml(p.references.join(' · '))}</div>
+          </article>
+        `;
+            })
+            .join('')
+        : `<div class="empty-state">未找到匹配病原体，试试输入 CRAB、CRE、NDM、MRSA、曲霉、毛霉、PJP、流感等。</div>`
+    }
+
+    <div class="disclaimer">
+      <strong>临床提示：</strong>病原体推荐方案汇总 IDSA 2024 AMR 指南及中国权威专家共识，点击任意药名可直接进入该药详情并自动套用你当前设定的患者肝肾功能状态。最终方案请务必结合药敏结果与感染部位调整。
+    </div>
+  `;
+
+  const input = document.getElementById('pathogen-search-input');
+  input.addEventListener('input', (e) => {
+    state.pathogenQuery = e.target.value;
+    renderPathogens();
+    const newInput = document.getElementById('pathogen-search-input');
+    newInput.focus();
+    newInput.setSelectionRange(newInput.value.length, newInput.value.length);
+  });
+
+  const clearBtn = document.getElementById('btn-clear-pathogen');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      state.pathogenQuery = '';
+      renderPathogens();
+    });
+  }
+
+  document.querySelectorAll('#pathogen-cat-pills .cat-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.pathogenCategory = btn.dataset.pcat;
+      renderPathogens();
+    });
+  });
+
+  document.querySelectorAll('[data-open-drug]').forEach((btn) => {
+    btn.addEventListener('click', () => openDrugDetail(btn.dataset.openDrug));
+  });
+}
+
 function render() {
   updateGlobalPatientBanner();
   if (state.selectedDrugId) {
@@ -846,6 +964,8 @@ function render() {
   }
   if (state.tab === 'drugs') {
     renderDrugsHome();
+  } else if (state.tab === 'pathogens') {
+    renderPathogens();
   } else if (state.tab === 'calc') {
     renderCalculators();
   } else {

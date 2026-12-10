@@ -967,6 +967,74 @@ html, body {
   font-size: 14px;
 }
 
+/* Pathogen Cards */
+.pathogen-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pathogen-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pathogen-name {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.pathogen-pitfall {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--caution-bg);
+  border: 1px solid var(--caution-border);
+  color: var(--caution-text);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.drug-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+}
+
+.drug-link-chip {
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-soft-text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.drug-link-chip:active {
+  transform: scale(0.96);
+}
+
+.pathogen-refs {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-subtle);
+}
+
 /* Bottom Navigation */
 .bottom-nav {
   position: fixed;
