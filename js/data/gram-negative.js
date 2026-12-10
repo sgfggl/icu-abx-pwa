@@ -319,5 +319,110 @@ export const GRAM_NEGATIVE = [
       '欧洲临床微生物与感染病学会 (ESCMID) 静脉磷霉素共识',
       '中国碳青霉烯耐药革兰阴性杆菌感染诊治及防控指南 (2023)'
     ]
+  },
+  {
+    id: 'minocycline',
+    name: '米诺环素',
+    englishName: 'Minocycline',
+    pinyin: 'mnhs minuohuansu mlm meilimi',
+    brands: ['美满 (口服原研)', '国产盐酸米诺环素胶囊 / 注射用盐酸米诺环素 (静脉)'],
+    category: 'mdr_gn',
+    isDomesticFeatured: false,
+    spectrum: ['CRAB (耐碳青霉烯鲍曼，高剂量联合核心药!)', '嗜麦芽窄食单胞菌 (一线替代!)', 'MRSA', '非典型病原体/立克次体', '❌ 铜绿假单胞菌天然耐药'],
+    pkpd: {
+      type: '浓度+时间依赖性 (fAUC/MIC，高脂溶性，组织与中枢穿透优于多西环素)',
+      elimination: '主要经肝脏代谢及胆汁/粪便排泄，仅 ~5%–12% 经肾原形排泄',
+      proteinBinding: '~76%',
+      csfPenetration: '四环素类中穿透最好，可用于部分耐药菌中枢联合'
+    },
+    standardDosing: {
+      nmpa: '常规感染：首剂 200 mg，随后 100 mg q12h PO 或 IV（静滴 ≥60 min）。',
+      guideline: '🔥 2024 IDSA 指南：治疗重症 **CRAB** 或 **嗜麦芽窄食单胞菌** 感染时，推荐【高剂量方案】：**200 mg q12h** IV 或 PO（通常作为联合方案的一部分，例如联用高剂量氨苄西林舒巴坦或头孢地尔）。',
+      note: '口服生物利用度高达 95%–100%！ICU 患者若无静脉制剂，经胃管鼻饲 200 mg q12h 同样可达到理想血药浓度（注意与含钙/铁/铝/镁的肠内营养或抑酸剂间隔 ≥2 h）。'
+    },
+    administration: '静脉制剂用 NS 或 5% GS 100–500 mL 稀释后缓慢静滴 ≥60 min（避免静脉炎）；口服需足量温水送服防食管溃疡，且避开多价金属离子。',
+    renal: {
+      summary: '🔥 优势：极少经肾排泄，【所有程度肾功能不全、血透及 CRRT 均无需减量】！（老版四环素说明书提示肾损限 ≤200 mg/日防抗合成代谢致尿素氮升高，但现代指南抗 CRAB 仍可用全量并监测 BUN）。',
+      tiers: [
+        { key: 'normal', label: 'CrCl > 50 mL/min', level: 'safe', nmpa: '100 mg q12h', guideline: '重症 CRAB / 嗜麦芽：200 mg q12h' },
+        { key: 'crcl_30_50', label: 'CrCl 30–50 mL/min', level: 'safe', nmpa: '无需调整（监测 BUN）', guideline: '重症 CRAB 可继续 200 mg q12h，监测尿素氮变化' },
+        { key: 'crcl_10_30', label: 'CrCl 10–30 mL/min', level: 'caution', nmpa: '说明书提示总日剂量一般 ≤200 mg/日防氮质血症加重', guideline: '重症 CRAB 权衡利弊仍可用 100–200 mg q12h，密切监测 BUN/肌酐' },
+        { key: 'crcl_lt_10', label: 'CrCl < 10 mL/min', level: 'caution', nmpa: '日剂量建议 ≤200 mg/日，监测氮质血症' },
+        { key: 'ihd', label: '间歇性血液透析 (IHD)', level: 'safe', nmpa: '不被血透清除，无需调整，无需透析后追加' },
+        { key: 'crrt', label: 'CRRT (CVVH / CVVHDF)', level: 'safe', nmpa: '无需减量（100–200 mg q12h）' },
+        { key: 'capd', label: '腹膜透析 (CAPD)', level: 'safe', nmpa: '无需调整' },
+        { key: 'arc', label: '肾功能亢进 (CrCl > 130)', level: 'safe', nmpa: '无需调整' }
+      ]
+    },
+    hepatic: {
+      summary: '经肝脏代谢，轻中度肝损无需调整；重度肝损 (Child-Pugh C) 慎用并监测肝酶。',
+      tiers: [
+        { key: 'normal', label: '肝功能正常', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_a', label: 'Child-Pugh A 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_b', label: 'Child-Pugh B 级', level: 'safe', nmpa: '一般无需调整，监测肝功能' },
+        { key: 'cp_c', label: 'Child-Pugh C 级', level: 'caution', nmpa: '谨慎使用，监测肝酶（可考虑维持 100 mg q12h）' }
+      ]
+    },
+    special: {
+      adverseEffects: '前庭神经反应（头晕、眩晕、共济失调，女性较常见，停药可逆）、皮肤/黏膜色素沉着（长疗程）、胃肠道反应、偶见药物性狼疮或自身免疫性肝炎。',
+      interactions: '口服时严禁与钙剂、铁剂、镁/铝抗酸药、铋剂同服（螯合导致吸收骤降，需间隔 ≥2 h）；增强华法林抗凝作用。'
+    },
+    references: [
+      'NMPA 盐酸米诺环素胶囊/注射剂说明书',
+      'IDSA 耐药革兰阴性菌感染治疗指南 (2024)',
+      'Sanford Guide 热病 (第54版)'
+    ]
+  },
+  {
+    id: 'omadacycline',
+    name: '奥马环素',
+    englishName: 'Omadacycline',
+    pinyin: 'amhs aomahuansu nzl niuzaile nuzyra',
+    brands: ['纽再乐 / Nuzyra (再鼎医药，中国获批新一代氨甲基环素)'],
+    category: 'mdr_gn',
+    isDomesticFeatured: true,
+    spectrum: ['社区获得性肺炎 (CAP，含耐药肺链/非典型病原体)', 'MRSA 皮肤软组织感染', '脓肿分枝杆菌 (NTM 联合核心新药!)', '❌ 铜绿/变形杆菌/摩根菌天然耐药'],
+    pkpd: {
+      type: '浓度+时间依赖性 (fAUC/MIC，肺泡上皮衬液及巨噬细胞浓度极高！)',
+      elimination: '主要经胆汁/粪便原形排泄 (~81%)，肾排泄仅 ~14%，不经 CYP450 代谢',
+      proteinBinding: '极低 (~20%)',
+      csfPenetration: '较低'
+    },
+    standardDosing: {
+      nmpa: '【静脉】第 1 天负荷 200 mg IV（静滴 60 min）或 100 mg q12h × 2 剂（静滴 30 min）；第 2 天起维持 **100 mg q24h IV**（静滴 30 min）。【口服序贯】维持 **300 mg q24h PO**（⚠️ 必须严格空腹：服药前禁食 ≥4 h，服药后 2 h 禁食、4 h 内禁乳制品/钙铁剂！）。',
+      guideline: '🔥 临床优势：克服外排泵与核糖体保护两种四环素耐药机制，**每日仅需 1 次给药**，且**肝肾功能不全均无需调整剂量**；近年来在非结核分枝杆菌（尤其脓肿分枝杆菌肺病）治疗中地位迅速上升。'
+    },
+    administration: 'NS 或 5% GS 100 mL 稀释（❌ 不可用含钙溶液如乳酸林格氏液！）；200 mg 静滴 60 min，100 mg 静滴 30 min。',
+    renal: {
+      summary: '🔥 优势：【任何程度肾功能不全及血透均无需调整剂量】！',
+      tiers: [
+        { key: 'normal', label: 'CrCl > 50 mL/min', level: 'safe', nmpa: '负荷 200 mg，维持 100 mg q24h IV（或 300 mg q24h PO）' },
+        { key: 'crcl_30_50', label: 'CrCl 30–50 mL/min', level: 'safe', nmpa: '无需调整' },
+        { key: 'crcl_10_30', label: 'CrCl 10–30 mL/min', level: 'safe', nmpa: '无需调整' },
+        { key: 'crcl_lt_10', label: 'CrCl < 10 mL/min', level: 'safe', nmpa: '无需调整' },
+        { key: 'ihd', label: '间歇性血液透析 (IHD)', level: 'safe', nmpa: '血透清除极少 (<8%)，无需调整，无需透析后追加' },
+        { key: 'crrt', label: 'CRRT (CVVH / CVVHDF)', level: 'safe', nmpa: '非肾途径消除为主，预计无需调整（100 mg q24h IV）' },
+        { key: 'capd', label: '腹膜透析 (CAPD)', level: 'safe', nmpa: '无需调整' },
+        { key: 'arc', label: '肾功能亢进 (CrCl > 130)', level: 'safe', nmpa: '无需调整' }
+      ]
+    },
+    hepatic: {
+      summary: '🔥 优势：说明书明确【Child-Pugh A / B / C 轻、中、重度肝功能不全均无需调整剂量】！',
+      tiers: [
+        { key: 'normal', label: '肝功能正常', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_a', label: 'Child-Pugh A 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_b', label: 'Child-Pugh B 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_c', label: 'Child-Pugh C 级', level: 'safe', nmpa: '无需调整（监测转氨酶即可）' }
+      ]
+    },
+    special: {
+      adverseEffects: '轻中度恶心呕吐（口服负荷期较明显，静脉耐受性佳）、转氨酶轻度升高、高血压/心率轻度加快（与 M2 受体拮抗有关）；暂未见替加环素样显著低纤维蛋白原血症警示。',
+      interactions: '非 CYP450 底物，药物相互作用极少；口服严格避开食物、乳制品及钙/铁/镁/铝制剂；增强华法林抗凝作用。'
+    },
+    references: [
+      'NMPA 注射用甲苯磺酸奥马环素及片剂说明书（纽再乐）',
+      'FDA Nuzyra Prescribing Information',
+      'Sanford Guide 热病 (第54版)'
+    ]
   }
 ];

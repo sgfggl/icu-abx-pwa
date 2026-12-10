@@ -1,4 +1,4 @@
-const CACHE_NAME = 'icu-abx-pwa-v1.0.0';
+const CACHE_NAME = 'icu-abx-pwa-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const CORE_ASSETS = [
   './js/data/gram-positive.js',
   './js/data/gram-negative.js',
   './js/data/other-abx.js',
-  './js/data/antifungals.js'
+  './js/data/antifungals.js',
+  './js/data/antivirals.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -684,5 +684,213 @@ export const BETA_LACTAMS = [
       'NMPA 注射用氨曲南说明书',
       'IDSA 耐药革兰阴性菌感染治疗指南 (2024)'
     ]
+  },
+  {
+    id: 'sulbactam-durlobactam',
+    name: '舒巴坦/度洛巴坦',
+    englishName: 'Sulbactam / Durlobactam (SUL-DUR)',
+    pinyin: 'sbtdlbt shubatanduluobatan dyl dingyoule xacduro',
+    brands: ['鼎优乐 / Xacduro (再鼎医药，2024中国获批新药)'],
+    category: 'bl_bli',
+    isDomesticFeatured: true,
+    spectrum: ['CRAB (耐碳青霉烯鲍曼不动杆菌 HAP/VAP 一线首选!)', '专一覆盖鲍曼不动杆菌复合群', '❌ 不覆盖铜绿/肠杆菌/G+菌(混合感染需联用碳青霉烯)'],
+    pkpd: {
+      type: '时间依赖性（舒巴坦靶向鲍曼 PBP1/3，度洛巴坦强效抑制 OXA 类碳青霉烯酶）',
+      elimination: '双药均主要经肾小球滤过原形排泄 (>75%–80%)',
+      proteinBinding: '舒巴坦 ~38%，度洛巴坦 ~10%',
+      csfPenetration: '临床数据有限，主要用于鲍曼 HAP/VAP'
+    },
+    standardDosing: {
+      nmpa: '【每套含舒巴坦 1 g + 度洛巴坦 1 g】CrCl 45–129 mL/min：2 g (1g/1g) q6h IV，静滴 3 h。',
+      guideline: '🔥 2024 IDSA CRAB 指南将【舒巴坦/度洛巴坦 + 碳青霉烯（亚胺培南或美罗培南）】列为 CRAB 感染的首选一线方案！注意：CRAB 常合并其他革兰阴性菌感染，联用碳青霉烯既覆盖混合菌群又具协同作用。',
+      note: '🔥 必须严格静滴 3 小时！且肾功能亢进 (CrCl ≥130) 需缩短间隔至 q4h！'
+    },
+    administration: '复溶后稀释于 NS 100 mL 中，严格静滴 3 h（不可快速滴注）。',
+    renal: {
+      summary: '高度经肾排泄，CrCl <45 mL/min 需按阶梯延长给药间隔；CrCl ≥130 (ARC) 必须加密至 q4h！',
+      tiers: [
+        { key: 'normal', label: 'CrCl 45–129 mL/min', level: 'safe', nmpa: '1 g / 1 g q6h（静滴 3 h）' },
+        { key: 'crcl_30_50', label: 'CrCl 30–44 mL/min', level: 'caution', nmpa: '1 g / 1 g q8h（静滴 3 h）' },
+        { key: 'crcl_10_30', label: 'CrCl 15–29 mL/min', level: 'caution', nmpa: '1 g / 1 g q12h（静滴 3 h）' },
+        { key: 'crcl_lt_10', label: 'CrCl < 15 mL/min', level: 'caution', nmpa: '首 3 剂 1 g / 1 g q12h，随后 1 g / 1 g q24h（静滴 3 h）' },
+        { key: 'ihd', label: '间歇性血液透析 (IHD)', level: 'caution', nmpa: '按 CrCl <15 给药（首 3 剂 q12h 后 q24h），血透日务必于【透析结束后】给药' },
+        { key: 'crrt', label: 'CRRT (CVVH / CVVHDF)', level: 'caution', nmpa: '说明书提示 CRRT 需根据废液流量调整', guideline: '🔥 参考 FDA/NMPA 药代模型及 ICU 共识：CVVH 常用 1 g / 1 g q8h；CVVHD/CVVHDF 常用 1 g / 1 g q6–8h（静滴 3 h）' },
+        { key: 'capd', label: '腹膜透析 (CAPD)', level: 'caution', nmpa: '缺乏充分数据，参考 CrCl <15（q24h）' },
+        { key: 'arc', label: '肾功能亢进 (CrCl ≥ 130)', level: 'caution', nmpa: '🔥 说明书明确要求加量：1 g / 1 g q4h（静滴 3 h）！' }
+      ]
+    },
+    hepatic: {
+      summary: '不经肝脏代谢，肝功能不全无需调整剂量。',
+      tiers: [
+        { key: 'normal', label: '肝功能正常', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_a', label: 'Child-Pugh A 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_b', label: 'Child-Pugh B 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_c', label: 'Child-Pugh C 级', level: 'safe', nmpa: '无需调整' }
+      ]
+    },
+    special: {
+      adverseEffects: '总体安全性远优于多黏菌素（肾毒性显著降低）；常见肝酶轻度升高、低钾血症、贫血、腹泻。',
+      interactions: '⚠️ 避免与 OAT1 抑制剂（如丙磺舒）合用（会升高舒巴坦浓度）。'
+    },
+    references: [
+      'NMPA 注射用舒巴坦钠/注射用度洛巴坦钠说明书（鼎优乐，2024）',
+      'IDSA 耐药革兰阴性菌感染治疗指南 (2024)',
+      'FDA Xacduro Prescribing Information'
+    ]
+  },
+  {
+    id: 'ceftolozane-tazobactam',
+    name: '头孢洛扎/他唑巴坦',
+    englishName: 'Ceftolozane / Tazobactam',
+    pinyin: 'tblztzbt toubaoluozhatazuobatan zba zhuobeian zerbaxa',
+    brands: ['卓倍安 / Zerbaxa (默沙东，中国获批)'],
+    category: 'bl_bli',
+    isDomesticFeatured: false,
+    spectrum: ['DTR-PA (难治性耐药铜绿假单胞菌一线首选!)', '产ESBL肠杆菌', '❌ 对碳青霉烯酶(KPC/NDM)及CRAB无效!'],
+    pkpd: {
+      type: '时间依赖性 (%fT>MIC)',
+      elimination: '头孢洛扎 >95% 经肾原形排泄，他唑巴坦 >80% 经肾排泄',
+      proteinBinding: '头孢洛扎 ~20%，他唑巴坦 ~30%',
+      csfPenetration: '较低'
+    },
+    standardDosing: {
+      nmpa: '【复杂腹腔/尿路感染】1.5 g (1g/0.5g) q8h IV（静滴 1 h）；【院内肺炎 HAP/VAP】必须加倍至 3 g (2g/1g) q8h IV（静滴 1 h）！',
+      guideline: '🔥 IDSA 指南：难治性耐药铜绿假单胞菌 (DTR-PA) 肺炎及血流感染的首选一线药！ICU 治疗肺炎务必用 **3 g q8h**（1.5 g q8h 肺泡浓度不足易失败）；危重可延长输注至 3 h。'
+    },
+    administration: 'NS 或 5% GS 100 mL 稀释，静滴 1 h（重症铜绿可延长至 3 h）。',
+    renal: {
+      summary: '高度经肾排泄，CrCl ≤50 mL/min 需按适应症（HAP/VAP 为常规的 2 倍剂量！）分别严格减量。',
+      tiers: [
+        { key: 'normal', label: 'CrCl > 50 mL/min', level: 'safe', nmpa: 'HAP/VAP：3 g q8h；腹腔/尿路：1.5 g q8h' },
+        { key: 'crcl_30_50', label: 'CrCl 30–50 mL/min', level: 'caution', nmpa: 'HAP/VAP：1.5 g q8h；腹腔/尿路：0.75 g q8h' },
+        { key: 'crcl_10_30', label: 'CrCl 15–29 mL/min', level: 'caution', nmpa: 'HAP/VAP：0.75 g q8h；腹腔/尿路：0.375 g q8h' },
+        { key: 'crcl_lt_10', label: 'CrCl < 15 mL/min (非透析)', level: 'danger', nmpa: '缺乏非透析终末期肾病推荐剂量，慎用或参照血透/换药' },
+        { key: 'ihd', label: '间歇性血液透析 (IHD)', level: 'caution', nmpa: 'HAP/VAP：负荷 2.25 g，随后 0.45 g q8h；腹腔/尿路：负荷 0.75 g，随后 0.15 g q8h（血透日于透析后尽快给药）' },
+        { key: 'crrt', label: 'CRRT (CVVH / CVVHDF)', level: 'caution', nmpa: '说明书无 CRRT 推荐', guideline: '🔥 中国 CRRT 共识 & 国际 PK 研究：CRRT 清除显著！HAP/VAP 重症铜绿推荐 1.5–3 g q8h（至少 1.5 g q8h，高流量可用 3 g q8h 延长输注 3 h）' },
+        { key: 'capd', label: '腹膜透析 (CAPD)', level: 'caution', nmpa: '缺乏数据，慎用' },
+        { key: 'arc', label: '肾功能亢进 (CrCl > 130)', level: 'caution', nmpa: 'HAP/VAP 用 3 g q8h', guideline: '强烈建议 3 g q8h 延长输注 3 h 以防铜绿欠剂量' }
+      ]
+    },
+    hepatic: {
+      summary: '肝功能不全无需调整剂量。',
+      tiers: [
+        { key: 'normal', label: '肝功能正常', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_a', label: 'Child-Pugh A 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_b', label: 'Child-Pugh B 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_c', label: 'Child-Pugh C 级', level: 'safe', nmpa: '无需调整' }
+      ]
+    },
+    special: {
+      adverseEffects: '腹泻、恶心、肝酶轻度升高、发热、低钾血症；肾损过量注意神经毒性。',
+      interactions: '极少。'
+    },
+    references: [
+      'NMPA 注射用头孢洛扎他唑巴坦钠说明书（卓倍安）',
+      'IDSA 耐药革兰阴性菌感染治疗指南 (2024)',
+      '中国重症患者 CRRT 抗菌药物剂量调整专家共识 (2023)'
+    ]
+  },
+  {
+    id: 'cefiderocol',
+    name: '头孢地尔',
+    englishName: 'Cefiderocol',
+    pinyin: 'tbde toubaodier fetroja',
+    brands: ['Fetroja / Fetcroja (盐野义，新型铁载体头孢，海南乐城/港澳药械通可及)'],
+    category: 'cephalosporin',
+    isDomesticFeatured: false,
+    spectrum: ['产金属酶(NDM/VIM/IMP)与KPC/OXA-48 CRE', 'DTR-PA(耐药铜绿)', 'CRAB(鲍曼)', '嗜麦芽窄食单胞菌', '❌ 无G+及厌氧菌活性'],
+    pkpd: {
+      type: '时间依赖性 (%fT>MIC，通过细菌铁转运通道主动“特洛伊木马”入菌)',
+      elimination: '约 90% 经肾原形排泄',
+      proteinBinding: '40%–60%',
+      csfPenetration: '脑膜炎时有一定穿透，临床有挽救性成功案例'
+    },
+    standardDosing: {
+      nmpa: '【FDA/EMA 说明书】CrCl 60–119 mL/min：2 g q8h IV，必须严格静滴 3 h！',
+      guideline: '🔥 2024 IDSA 指南：对产金属酶 (NDM) CRE、DTR-PA 和嗜麦芽窄食单胞菌的一线/核心挽救方案；对 CRAB 建议联合其他活性药（单药在 CREDIBLE-CR 研究中 CRAB 死亡率信号提示需谨慎）。',
+      note: '🔥 极其独特的肾功分级：CrCl ≥120 (ARC) 必须加量至 **2 g q6h**；CrCl <60 才开始减量！'
+    },
+    administration: 'NS 或 5% GS 100 mL 稀释，必须严格静滴 3 h。',
+    renal: {
+      summary: '严格按 CrCl 调整（含 ARC 加密至 q6h 及明确 CRRT 废液流量推荐）。',
+      tiers: [
+        { key: 'normal', label: 'CrCl 60–119 mL/min', level: 'safe', nmpa: '2 g q8h（静滴 3 h）' },
+        { key: 'crcl_30_50', label: 'CrCl 30–59 mL/min', level: 'caution', nmpa: '1.5 g q8h（静滴 3 h）' },
+        { key: 'crcl_10_30', label: 'CrCl 15–29 mL/min', level: 'caution', nmpa: '1 g q8h（静滴 3 h）' },
+        { key: 'crcl_lt_10', label: 'CrCl < 15 mL/min', level: 'caution', nmpa: '0.75 g q12h（静滴 3 h）' },
+        { key: 'ihd', label: '间歇性血液透析 (IHD)', level: 'caution', nmpa: '0.75 g q12h（静滴 3 h），血透可清除约 60%，血透日务必于透析后尽快给药' },
+        { key: 'crrt', label: 'CRRT (CVVH / CVVHDF)', level: 'caution', nmpa: '🔥 说明书明确给出 CRRT 剂量：CVVH 用 1.5 g q12h；CVVHD/CVVHDF 废液 ≤2 L/h 用 1.5 g q12h，2.1–3 L/h 用 2 g q12h，3.1–4 L/h 用 1.5 g q8h，≥4.1 L/h 用 2 g q8h（均静滴 3 h）' },
+        { key: 'capd', label: '腹膜透析 (CAPD)', level: 'caution', nmpa: '参考 CrCl <15：0.75 g q12h' },
+        { key: 'arc', label: '肾功能亢进 (CrCl ≥ 120)', level: 'caution', nmpa: '🔥 说明书明确加量：2 g q6h（静滴 3 h）！' }
+      ]
+    },
+    hepatic: {
+      summary: '不经肝脏代谢，肝功能不全无需调整剂量。',
+      tiers: [
+        { key: 'normal', label: '肝功能正常', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_a', label: 'Child-Pugh A 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_b', label: 'Child-Pugh B 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_c', label: 'Child-Pugh C 级', level: 'safe', nmpa: '无需调整' }
+      ]
+    },
+    special: {
+      adverseEffects: '腹泻、肝酶升高、低钾血症、输液反应；偶见尿液试纸法假阳性（不影响临床）。',
+      interactions: '极少。'
+    },
+    references: [
+      'FDA Fetroja / EMA Fetcroja 官方说明书',
+      'IDSA 耐药革兰阴性菌感染治疗指南 (2024)'
+    ]
+  },
+  {
+    id: 'aztreonam-avibactam',
+    name: '氨曲南/阿维巴坦',
+    englishName: 'Aztreonam / Avibactam',
+    pinyin: 'aqnawbt anqunanaweibatan emblaveo',
+    brands: ['Emblaveo (辉瑞，2024 EMA/2025 FDA获批，国内推进中)'],
+    category: 'bl_bli',
+    isDomesticFeatured: false,
+    spectrum: ['产金属酶(NDM/VIM/IMP)与KPC/OXA-48 全谱CRE (一线突破新药!)', '嗜麦芽窄食单胞菌(部分)', '❌ 无G+及厌氧菌活性，对CRAB无效'],
+    pkpd: {
+      type: '时间依赖性（单药合剂替代“头孢他啶阿维巴坦 + 氨曲南”双药拼装！）',
+      elimination: '双药均主要经肾原形排泄',
+      proteinBinding: '氨曲南 ~56%，阿维巴坦 ~8%',
+      csfPenetration: '临床数据积累中'
+    },
+    standardDosing: {
+      nmpa: '【EMA/FDA 说明书】必须先给负荷剂量：2 g / 0.67 g (总 2.67 g) IV（静滴 3 h），随后维持 1.5 g / 0.5 g (总 2 g) q6h IV（静滴 3 h）。',
+      guideline: '🔥 2024 欧美获批的全新固定复方，专门解决产金属酶 (NDM) CRE 治疗难题；国内尚未全面铺开前，临床常以【头孢他啶阿维巴坦 2.5 g q8h + 氨曲南 2 g q8h】替代。'
+    },
+    administration: 'NS 或 5% GS 稀释，负荷及维持均严格静滴 3 h。',
+    renal: {
+      summary: '经肾排泄，CrCl ≤50 mL/min 需按阶梯下调负荷与维持剂量。',
+      tiers: [
+        { key: 'normal', label: 'CrCl > 50 mL/min', level: 'safe', nmpa: '负荷 2g/0.67g，随后 1.5g/0.5g q6h（静滴 3 h）' },
+        { key: 'crcl_30_50', label: 'CrCl 31–50 mL/min', level: 'caution', nmpa: '负荷 2g/0.67g，随后 0.75g/0.25g q6h（静滴 3 h）' },
+        { key: 'crcl_10_30', label: 'CrCl 16–30 mL/min', level: 'caution', nmpa: '负荷 1.35g/0.45g，随后 0.675g/0.225g q8h（静滴 3 h）' },
+        { key: 'crcl_lt_10', label: 'CrCl ≤ 15 mL/min', level: 'caution', nmpa: '负荷 1g/0.33g，随后 0.675g/0.225g q12h（静滴 3 h）' },
+        { key: 'ihd', label: '间歇性血液透析 (IHD)', level: 'caution', nmpa: '同 CrCl ≤15，血透日务必于透析结束后给药' },
+        { key: 'crrt', label: 'CRRT (CVVH / CVVHDF)', level: 'caution', nmpa: '说明书暂无明确 CRRT 推荐', guideline: '参考氨曲南及阿维巴坦 CRRT 清除率：重症 NDM-CRE 预计需 0.75g/0.25g q6h 至 1.5g/0.5g q8h（静滴 3 h）' },
+        { key: 'capd', label: '腹膜透析 (CAPD)', level: 'caution', nmpa: '参考 CrCl ≤15' },
+        { key: 'arc', label: '肾功能亢进 (CrCl > 130)', level: 'safe', nmpa: '常规负荷 + 1.5g/0.5g q6h（静滴 3 h）' }
+      ]
+    },
+    hepatic: {
+      summary: '肝功能不全无需调整剂量，但用药期间需监测转氨酶。',
+      tiers: [
+        { key: 'normal', label: '肝功能正常', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_a', label: 'Child-Pugh A 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_b', label: 'Child-Pugh B 级', level: 'safe', nmpa: '无需调整，监测肝酶' },
+        { key: 'cp_c', label: 'Child-Pugh C 级', level: 'caution', nmpa: '无需减量，密切监测转氨酶' }
+      ]
+    },
+    special: {
+      adverseEffects: '转氨酶升高（较常见，注意监测肝功）、贫血、腹泻、低钾血症。',
+      interactions: '避免与丙磺舒合用。'
+    },
+    references: [
+      'EMA Emblaveo / FDA Aztreonam-Avibactam 官方说明书 (2024/2025)',
+      'IDSA 耐药革兰阴性菌感染治疗指南 (2024)'
+    ]
   }
 ];

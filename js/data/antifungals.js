@@ -315,5 +315,58 @@ export const ANTIFUNGALS = [
       'NMPA 泊沙康唑注射液及肠溶片说明书（诺科飞）',
       'ECMM/MSG 毛霉病全球诊治指南'
     ]
+  },
+  {
+    id: 'isavuconazole',
+    name: '艾沙康唑',
+    englishName: 'Isavuconazole (Isavuconazonium Sulfate)',
+    pinyin: 'askz aishakangzuo kxb kangxinbo cresemba',
+    brands: ['康新博 / Cresemba (辉瑞，中国获批新一代三唑类)'],
+    category: 'antifungal',
+    isDomesticFeatured: false,
+    spectrum: ['侵袭性曲霉病 (一线首选，疗效非劣效于伏立康唑且毒性显著更低!)', '侵袭性毛霉病 (一线/挽救核心药!)', '念珠菌/隐球菌(有活性)'],
+    pkpd: {
+      type: '线性药代动力学！AUC/MIC 依赖性（血药浓度可预测性极强，常规无需 TDM；口服生物利用度 ~98%）',
+      elimination: '前药迅速水解为艾沙康唑，经肝脏 CYP3A4/5 及 UGT 代谢，肾原形排泄 <1%',
+      proteinBinding: '>99%',
+      csfPenetration: '脑组织渗透良好（可用于中枢曲霉/毛霉感染）'
+    },
+    standardDosing: {
+      nmpa: '【静脉 / 口服等效】负荷剂量：艾沙康唑 **200 mg**（相当于硫酸艾沙康唑铵 372 mg）**q8h × 6 剂（前 48 小时）**；维持剂量：负荷最后一剂 12–24 h 后 **200 mg q24h** IV（静滴 ≥1 h）或 PO（随餐/空腹均可！）。',
+      guideline: '🔥 ICU 肾功能不全/老年/肝酶轻度升高曲霉或毛霉患者的极佳选择！三大核心优势：① **静脉制剂不含环糊精 (SBECD)**，CrCl <50 甚至肾衰均可安全静脉用！② **不延长 QTc（反而轻度缩短 QTc）**！③ 肝毒性、视幻觉与药物相互作用均显著少于伏立康唑！'
+    },
+    administration: 'NS 或 5% GS 250 mL 稀释，必须使用带 **0.2–1.2 μm 终端精密过滤器**的输液管路静滴 ≥1 h（防微粒析出）；口服不受进食和胃酸影响。',
+    renal: {
+      summary: '🔥 ICU 重大优势：静脉制剂【不含环糊精 (SBECD)】且经肾原形排泄 <1%，【所有程度肾功能不全、血透及 CRRT 均无需调整剂量】！',
+      tiers: [
+        { key: 'normal', label: 'CrCl > 50 mL/min', level: 'safe', nmpa: '负荷 200 mg q8h × 6 剂，维持 200 mg q24h' },
+        { key: 'crcl_30_50', label: 'CrCl 30–50 mL/min', level: 'safe', nmpa: '无需调整（可放心静脉给药，无环糊精蓄积！）' },
+        { key: 'crcl_10_30', label: 'CrCl 10–30 mL/min', level: 'safe', nmpa: '无需调整（静脉/口服均安全）' },
+        { key: 'crcl_lt_10', label: 'CrCl < 10 mL/min', level: 'safe', nmpa: '无需调整' },
+        { key: 'ihd', label: '间歇性血液透析 (IHD)', level: 'safe', nmpa: '不被血透清除，无需调整，无需透析后追加' },
+        { key: 'crrt', label: 'CRRT (CVVH / CVVHDF)', level: 'safe', nmpa: '蛋白结合率 >99%，CRRT 清除极少，按常规剂量（负荷后 200 mg q24h）' },
+        { key: 'capd', label: '腹膜透析 (CAPD)', level: 'safe', nmpa: '无需调整' },
+        { key: 'arc', label: '肾功能亢进 (CrCl > 130)', level: 'safe', nmpa: '无需调整' }
+      ]
+    },
+    hepatic: {
+      summary: '轻中度肝损 (Child-Pugh A / B) 无需调整剂量；重度肝损 (Child-Pugh C) 缺乏充分研究，慎用并监测肝功。',
+      tiers: [
+        { key: 'normal', label: '肝功能正常', level: 'safe', nmpa: '负荷后 200 mg q24h' },
+        { key: 'cp_a', label: 'Child-Pugh A 级', level: 'safe', nmpa: '无需调整' },
+        { key: 'cp_b', label: 'Child-Pugh B 级', level: 'safe', nmpa: '说明书：轻至中度肝损无需调整（暴露量约增高 2 倍，但临床耐受良好，监测肝酶即可）' },
+        { key: 'cp_c', label: 'Child-Pugh C 级', level: 'caution', nmpa: '缺乏充分研究，仅在获益大于风险时使用，密切监测肝功（有条件可查 TDM 评估是否减量）' }
+      ]
+    },
+    special: {
+      tdm: '线性药代、个体差异小，常规无需 TDM；重症 ECMO、极度肥胖或 Child-Pugh C 级可查谷浓度（参考目标 2–5 mg/L）。',
+      adverseEffects: '总体耐受性显著优于伏立康唑；偶见轻度肝酶升高、恶心腹泻、低钾血症、外周水肿；⚠️ 家族性短 QT 综合征患者禁用（可剂量依赖性缩短 QTc）。',
+      interactions: '中效 CYP3A4 抑制剂（弱于伏立康唑/泊沙康唑）：严禁与强效 CYP3A4 抑制剂（酮康唑）或强效诱导剂（利福平、卡马西平、长效巴比妥）合用；与他克莫司/西罗莫司/环孢素合用时仍需监测免疫抑制剂血药浓度。'
+    },
+    references: [
+      'NMPA 注射用硫酸艾沙康唑铵及胶囊说明书（康新博）',
+      'ECMM/MSG 毛霉病全球诊治指南',
+      'IDSA 曲霉病诊治指南'
+    ]
   }
 ];

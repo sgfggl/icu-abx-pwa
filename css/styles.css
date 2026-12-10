@@ -16,6 +16,8 @@
   --domestic-text: #4338ca;
   --antifungal-bg: #fdf4ff;
   --antifungal-text: #86198f;
+  --antiviral-bg: #eff6ff;
+  --antiviral-text: #1d4ed8;
 
   --safe-bg: #ecfdf5;
   --safe-border: #6ee7b7;
@@ -59,6 +61,8 @@
   --domestic-text: #a5b4fc;
   --antifungal-bg: rgba(192, 38, 211, 0.2);
   --antifungal-text: #f0abfc;
+  --antiviral-bg: rgba(59, 130, 246, 0.22);
+  --antiviral-text: #93c5fd;
 
   --safe-bg: rgba(16, 185, 129, 0.14);
   --safe-border: rgba(16, 185, 129, 0.45);
@@ -442,6 +446,11 @@ html, body {
 .badge-antifungal {
   background: var(--antifungal-bg);
   color: var(--antifungal-text);
+}
+
+.badge-antiviral {
+  background: var(--antiviral-bg);
+  color: var(--antiviral-text);
 }
 
 .badge-safe {

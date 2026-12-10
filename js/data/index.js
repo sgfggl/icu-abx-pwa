@@ -3,6 +3,7 @@ import { GRAM_POSITIVE } from './gram-positive.js';
 import { GRAM_NEGATIVE } from './gram-negative.js';
 import { OTHER_ABX } from './other-abx.js';
 import { ANTIFUNGALS } from './antifungals.js';
+import { ANTIVIRALS } from './antivirals.js';
 
 export const CATEGORIES = [
   { id: 'all', label: '全部药品' },
@@ -13,6 +14,7 @@ export const CATEGORIES = [
   { id: 'mdr_gn', label: '抗耐药G-菌' },
   { id: 'other_abx', label: '喹诺酮/其他' },
   { id: 'antifungal', label: '抗真菌药' },
+  { id: 'antiviral', label: '抗病毒药' },
   { id: 'domestic', label: '国产特色/新药' }
 ];
 
@@ -39,7 +41,8 @@ export const ALL_DRUGS = [
   ...GRAM_POSITIVE,
   ...GRAM_NEGATIVE,
   ...OTHER_ABX,
-  ...ANTIFUNGALS
+  ...ANTIFUNGALS,
+  ...ANTIVIRALS
 ];
 
 export function getDrugById(id) {

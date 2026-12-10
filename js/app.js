@@ -164,6 +164,7 @@ function renderDrugCard(drug) {
       <div class="badges-row">
         ${drug.isDomesticFeatured ? '<span class="badge badge-domestic">国产特色/新药</span>' : ''}
         ${drug.category === 'antifungal' ? '<span class="badge badge-antifungal">抗真菌</span>' : ''}
+        ${drug.category === 'antiviral' ? '<span class="badge badge-antiviral">抗病毒</span>' : ''}
         ${showRenalStatus ? `<span class="badge badge-${activeRenalTier.level}">肾: ${levelBadgeText(activeRenalTier.level).slice(2)}</span>` : ''}
         ${showHepaticStatus ? `<span class="badge badge-${activeHepaticTier.level}">肝: ${levelBadgeText(activeHepaticTier.level).slice(2)}</span>` : ''}
       </div>
@@ -174,7 +175,7 @@ function renderDrugCard(drug) {
 function renderDrugsHome() {
   els.btnBack.classList.add('hidden');
   els.headerTitle.textContent = 'ICU 抗感染速查';
-  els.headerSubtitle.textContent = `已收录 ${ALL_DRUGS.length} 种核心药 · 原研+国产+抗真菌`;
+  els.headerSubtitle.textContent = `已收录 ${ALL_DRUGS.length} 种核心药 · 抗菌+抗真菌+抗病毒`;
 
   const filtered = filterDrugs();
   const recentDrugs = state.recent
@@ -356,6 +357,7 @@ function renderDrugDetail(drugId) {
       <div class="badges-row" style="margin-top:8px;">
         ${drug.isDomesticFeatured ? '<span class="badge badge-domestic">中国国产特色/新药</span>' : ''}
         ${drug.category === 'antifungal' ? '<span class="badge badge-antifungal">抗真菌药</span>' : ''}
+        ${drug.category === 'antiviral' ? '<span class="badge badge-antiviral">抗病毒药</span>' : ''}
       </div>
       <div class="spectrum-wrap">
         ${drug.spectrum.map((s) => `<span class="spec-chip">${escapeHtml(s)}</span>`).join('')}
