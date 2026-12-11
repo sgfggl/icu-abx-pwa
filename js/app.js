@@ -35,6 +35,8 @@ const state = {
   category: 'all',
   pathogenQuery: '',
   pathogenCategory: 'all',
+  comboMode: false,
+  selectedPathogenIds: [],
   calcTab: 'renal', // 'renal' | 'hepatic'
   calcRenalInput: {
     sex: 'male',
@@ -841,13 +843,48 @@ function switchTab(tab) {
   render();
 }
 
+function buildComboAlerts(selectedIds) {
+  const has = (id) => selectedIds.includes(id);
+  const hasAny = (ids) => ids.some((id) => selectedIds.includes(id));
+  const alerts = [];
+
+  const gnIds = ['crab', 'cre-kpc', 'cre-mbl', 'dtr-pa', 'stenotrophomonas', 'esbl-e', 'ampc-e'];
+  if (has('mrsa') && hasAny(gnIds)) {
+    alerts.push('🚨 避开【万古霉素 + 哌拉西林/他唑巴坦】（AKI 风险倍增 2–3 倍）！抗 G- 优选头孢吡肟或美罗培南，或肺炎直接选利奈唑胺。');
+  }
+  if (has('aspergillus') && has('mucorales')) {
+    alerts.push('🚨 曲霉 + 毛霉共存：【伏立康唑与棘白菌素对毛霉无效！】首选高剂量两性霉素 B 脂质体 (5–10 mg/kg) 或艾沙康唑 / 泊沙康唑一箭双雕覆盖。');
+  }
+  if (has('covid-19') && hasAny(['aspergillus', 'mucorales', 'candida'])) {
+    alerts.push('🚨 严重相互作用：Paxlovid / 先诺欣（含利托那韦）严禁与伏立康唑联用！合并曲霉时抗真菌优先换用两性霉素 B 脂质体。');
+  }
+  if (has('pjp') && has('cmv')) {
+    alerts.push('🚨 重度骨髓抑制叠加：【TMP-SMX + 更昔洛韦】联用极易诱发粒缺与血小板骤降，务必每 2–3 天复查血常规与血钾！');
+  }
+  if (has('cmv') && hasAny(['crab', 'cre-kpc', 'esbl-e', 'nocardia'])) {
+    alerts.push('⚠️ 更昔洛韦严禁与【亚胺培南西司他丁】联用（显著增加癫痫发作风险），需用碳青霉烯时优选美罗培南！');
+  }
+  const gnCount = gnIds.filter((id) => has(id)).length;
+  if (gnCount >= 2) {
+    alerts.push('⚠️ 多重耐药 G- 菌共存：先结合定量培养/涂片吞噬鉴别【定植 vs 真性责任菌】，优先选择交叉覆盖药，避免多黏菌素 + 氨基糖苷 + 万古霉素三重肾毒性叠加。');
+  }
+  if (has('influenza') && has('aspergillus')) {
+    alerts.push('🔥 重症流感合并肺曲霉 (IAPA)：立即同步启动抗病毒（奥司他韦/帕拉米韦）+ 抗曲霉（伏立康唑/艾沙康唑），并警惕继发 MRSA 坏死性肺炎！');
+  }
+  alerts.push('💡 ICU 共生感染原则：加强感染源控制（引流/清创/拔管），并在 48–72 h 依据药敏与临床轨迹及时降阶梯去重。');
+  return alerts;
+}
+
 function renderPathogens() {
   els.btnBack.classList.add('hidden');
   els.headerTitle.textContent = '病原体治疗推荐';
-  els.headerSubtitle.textContent = '依据 IDSA 2024 及国内权威专家共识 · 点击药名直达调量';
+  els.headerSubtitle.textContent = '单病原体 + ICU 混合共生推荐 · 点击药名直达调量';
 
   const q = state.pathogenQuery.trim().toLowerCase();
   const filtered = PATHOGENS.filter((p) => {
+    if (state.comboMode && p.category === 'polymicrobial') {
+      return false;
+    }
     if (state.pathogenCategory !== 'all' && p.category !== state.pathogenCategory) {
       return false;
     }
@@ -856,18 +893,94 @@ function renderPathogens() {
     return hay.includes(q);
   });
 
+  const pickedPathogens = state.selectedPathogenIds
+    .map((id) => PATHOGENS.find((p) => p.id === id))
+    .filter(Boolean);
+
+  // Compute overlapping drugs that cover ALL picked pathogens
+  let sharedDrugs = [];
+  if (pickedPathogens.length >= 2) {
+    const firstSet = new Set(pickedPathogens[0].drugIds || []);
+    const intersectIds = [...firstSet].filter((did) =>
+      pickedPathogens.slice(1).every((p) => (p.drugIds || []).includes(did))
+    );
+    sharedDrugs = intersectIds.map((id) => getDrugById(id)).filter(Boolean);
+  }
+  const comboAlerts = pickedPathogens.length >= 2 ? buildComboAlerts(state.selectedPathogenIds) : [];
+
   els.main.innerHTML = `
     <div class="search-box">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="pathogen-search-input" class="search-input" type="search" placeholder="搜病原体/缩写 (如 CRAB、CRE、NDM、MRSA、曲霉、毛霉、PJP)..." value="${escapeHtml(state.pathogenQuery)}" autocomplete="off" />
+      <input id="pathogen-search-input" class="search-input" type="search" placeholder="搜病原体/共生组合 (如 CRAB、混合、MRSA、曲霉、PJP)..." value="${escapeHtml(state.pathogenQuery)}" autocomplete="off" />
       ${state.pathogenQuery ? '<button id="btn-clear-pathogen" class="search-clear" aria-label="清空">×</button>' : ''}
     </div>
 
     <div class="pills-row" id="pathogen-cat-pills">
-      ${PATHOGEN_CATEGORIES.map(
-        (c) => `<button class="cat-pill ${state.pathogenCategory === c.id ? 'active' : ''}" data-pcat="${c.id}">${c.label}</button>`
-      ).join('')}
+      ${PATHOGEN_CATEGORIES.filter((c) => !state.comboMode || c.id !== 'polymicrobial')
+        .map(
+          (c) => `<button class="cat-pill ${state.pathogenCategory === c.id ? 'active' : ''}" data-pcat="${c.id}">${c.label}</button>`
+        )
+        .join('')}
     </div>
+
+    <div class="combo-bar">
+      <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">
+        ${state.comboMode ? `多选共生分析：已选 ${pickedPathogens.length} 种（建议 2–3 种）` : '遇到多种病原体共存？'}
+      </span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        ${state.comboMode && pickedPathogens.length ? '<button id="btn-combo-clear" class="link-btn" style="color:var(--text-subtle);">清空</button>' : ''}
+        <button id="btn-combo-toggle" class="combo-toggle-btn ${state.comboMode ? 'active' : ''}">
+          ${state.comboMode ? '退出叠加' : '多选叠加分析'}
+        </button>
+      </div>
+    </div>
+
+    ${
+      state.comboMode && pickedPathogens.length >= 2
+        ? `
+      <section class="combo-summary-card">
+        <div class="match-header" style="margin-bottom:4px;">
+          <span class="match-title">🧬 多病原体共生联合分析</span>
+          <span class="badge badge-primary">${pickedPathogens.length} 种共存</span>
+        </div>
+        <div class="combo-chips">
+          ${pickedPathogens
+            .map((p) => `<button class="combo-chip" data-toggle-pick="${p.id}">${escapeHtml(p.name.split(' ')[0])} ×</button>`)
+            .join('')}
+        </div>
+
+        <div class="dose-block dose-guide">
+          <span class="dose-tag">✨ 可同时覆盖所选病原体的交叉药物</span>
+          ${
+            sharedDrugs.length
+              ? `
+            <div style="font-size:12.5px;margin-bottom:6px;">以下药物在所选病原体的指南方案中均有重叠，可作为精简联合的交叉骨架（点击直接查肝肾调量）：</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${sharedDrugs.map((d) => `<button class="drug-link-chip" data-open-drug="${d.id}">${escapeHtml(d.name)}</button>`).join('')}
+            </div>
+          `
+              : `<div style="font-size:13px;">所选病原体跨属/跨界（如细菌+真菌/病毒），<strong>无单药可全覆盖</strong>，需针对各责任病原体精准联用：</div>`
+          }
+        </div>
+
+        <div class="dose-block dose-nmpa" style="margin-top:7px;">
+          <span class="dose-tag">各病原体一线核心药速览</span>
+          ${pickedPathogens
+            .map(
+              (p) =>
+                `<div style="margin-bottom:5px;"><strong>• ${escapeHtml(p.name)}：</strong>${escapeHtml(p.firstLine)}</div>`
+            )
+            .join('')}
+        </div>
+
+        <div class="pathogen-pitfall">
+          <strong>联合用药避坑与去重预警：</strong>
+          ${comboAlerts.map((a) => `<div style="margin-top:4px;">${escapeHtml(a)}</div>`).join('')}
+        </div>
+      </section>
+    `
+        : ''
+    }
 
     <div class="section-label">
       <span>${state.pathogenQuery ? '匹配病原体' : PATHOGEN_CATEGORIES.find((c) => c.id === state.pathogenCategory)?.label}</span>
@@ -879,14 +992,19 @@ function renderPathogens() {
         ? filtered
             .map((p) => {
               const linkedDrugs = (p.drugIds || []).map((id) => getDrugById(id)).filter(Boolean);
+              const isPicked = state.selectedPathogenIds.includes(p.id);
               return `
-          <article class="pathogen-card">
+          <article class="pathogen-card ${isPicked ? 'is-picked' : ''}">
             <div class="pathogen-header">
               <div>
                 <h3 class="pathogen-name">${escapeHtml(p.name)}</h3>
                 <div class="drug-en">${escapeHtml(p.englishName)}</div>
               </div>
-              <span class="badge badge-${p.urgency === 'danger' ? 'danger' : 'caution'}">${p.urgency === 'danger' ? '高危/MDRO' : '重点病原体'}</span>
+              ${
+                state.comboMode
+                  ? `<button class="pathogen-select-btn ${isPicked ? 'selected' : ''}" data-toggle-pick="${p.id}">${isPicked ? '✓ 已加入' : '+ 叠加'}</button>`
+                  : `<span class="badge badge-${p.category === 'polymicrobial' ? 'primary' : p.urgency === 'danger' ? 'danger' : 'caution'}">${p.category === 'polymicrobial' ? '共生/混合' : p.urgency === 'danger' ? '高危/MDRO' : '重点病原体'}</span>`
+              }
             </div>
 
             <div class="dose-block dose-guide">
@@ -919,11 +1037,11 @@ function renderPathogens() {
         `;
             })
             .join('')
-        : `<div class="empty-state">未找到匹配病原体，试试输入 CRAB、CRE、NDM、MRSA、曲霉、毛霉、PJP、流感等。</div>`
+        : `<div class="empty-state">未找到匹配病原体，试试输入 CRAB、混合、MRSA、曲霉、毛霉、PJP、流感等。</div>`
     }
 
     <div class="disclaimer">
-      <strong>临床提示：</strong>病原体推荐方案汇总 IDSA 2024 AMR 指南及中国权威专家共识，点击任意药名可直接进入该药详情并自动套用你当前设定的患者肝肾功能状态。最终方案请务必结合药敏结果与感染部位调整。
+      <strong>临床提示：</strong>病原体及混合共生方案汇总 IDSA 2024 AMR 指南、SSC 及中国权威专家共识，点击任意药名可直接进入该药详情并自动套用你当前设定的患者肝肾功能状态。最终方案请结合定量培养、药敏与感染部位调整。
     </div>
   `;
 
@@ -947,6 +1065,42 @@ function renderPathogens() {
   document.querySelectorAll('#pathogen-cat-pills .cat-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.pathogenCategory = btn.dataset.pcat;
+      renderPathogens();
+    });
+  });
+
+  document.getElementById('btn-combo-toggle').addEventListener('click', () => {
+    state.comboMode = !state.comboMode;
+    if (state.comboMode && state.pathogenCategory === 'polymicrobial') {
+      state.pathogenCategory = 'all';
+    }
+    if (!state.comboMode) {
+      state.selectedPathogenIds = [];
+    }
+    renderPathogens();
+  });
+
+  const clearComboBtn = document.getElementById('btn-combo-clear');
+  if (clearComboBtn) {
+    clearComboBtn.addEventListener('click', () => {
+      state.selectedPathogenIds = [];
+      renderPathogens();
+    });
+  }
+
+  document.querySelectorAll('[data-toggle-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.togglePick;
+      const idx = state.selectedPathogenIds.indexOf(id);
+      if (idx >= 0) {
+        state.selectedPathogenIds.splice(idx, 1);
+      } else {
+        if (state.selectedPathogenIds.length >= 4) {
+          showToast('最多同时叠加 4 种病原体');
+          return;
+        }
+        state.selectedPathogenIds.push(id);
+      }
       renderPathogens();
     });
   });

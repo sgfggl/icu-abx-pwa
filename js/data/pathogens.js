@@ -1,5 +1,6 @@
 export const PATHOGEN_CATEGORIES = [
   { id: 'all', label: '全部病原体' },
+  { id: 'polymicrobial', label: '混合/共生感染' },
   { id: 'mdr_gn', label: '耐药G-菌' },
   { id: 'gram_pos', label: 'G+球菌' },
   { id: 'fungal', label: '侵袭性真菌' },
@@ -321,6 +322,118 @@ export const PATHOGENS = [
     references: [
       '国家卫健委新型冠状病毒感染诊疗方案 (试行第十版)',
       'NIH / IDSA COVID-19 治疗指南'
+    ]
+  },
+  {
+    id: 'poly-mdr-gn',
+    name: '多药耐药 G- 菌混合感染 (CRAB + CRE / CRPA)',
+    englishName: 'Polymicrobial MDR Gram-Negative Co-infection',
+    keywords: 'hunhe gongsheng crab cre crpa duochong 混合 共生 多重耐药 鲍曼 肺克 铜绿',
+    category: 'polymicrobial',
+    urgency: 'danger',
+    firstLine: '🔥 精简交叉覆盖原则（切忌 3–4 种高毒药盲目堆砌）：①【CRAB + 产KPC/铜绿】：优选【舒巴坦/度洛巴坦 + 碳青霉烯】或【头孢他啶/阿维巴坦 + 高剂量舒巴坦】；②【含金属酶 NDM + CRAB/CRPA】：优选【头孢地尔】或【多黏菌素 B（肺炎加雾化）+ 替加环素/头孢哌酮舒巴坦/磷霉素】；③【CRAB + 嗜麦芽】：优选【高剂量米诺环素 (200mg q12h)】或【头孢地尔】作为交叉骨架。',
+    alternatives: '若仅气道痰培养检出 CRAB/嗜麦芽而血培养或支气管肺泡灌洗液 (BALF) 仅提示 CRE/CRPA：优先针对明确责任菌精准治疗，避免过度覆盖定植菌！',
+    pitfalls: '🚨 ICU 核心铁律：① 首先通过 BALF 定量培养、涂片白细胞吞噬现象及临床轨迹【区分定植 vs 真性责任菌】；② 严防多黏菌素 + 氨基糖苷类 + 万古霉素多重肾毒性叠加！',
+    drugIds: ['sulbactam-durlobactam', 'ceftazidime-avibactam', 'cefiderocol', 'polymyxin-b', 'tigecycline', 'minocycline', 'cefoperazone-sulbactam', 'meropenem'],
+    references: [
+      'IDSA 耐药革兰阴性菌感染治疗指南 (2024)',
+      '中国碳青霉烯耐药革兰阴性杆菌感染诊治及防控指南 (2023)'
+    ]
+  },
+  {
+    id: 'poly-gn-mrsa',
+    name: '耐药 G- 菌 (铜绿/肠杆菌) + MRSA 混合感染',
+    englishName: 'Resistant Gram-Negative + MRSA Co-infection (HAP / VAP / Sepsis)',
+    keywords: 'hunhe gongsheng mrsa tonglv vap 混合 共生 铜绿 金葡菌 重症肺炎',
+    category: 'polymicrobial',
+    urgency: 'danger',
+    firstLine: '🔥 ICU 黄金低肾毒组合：①【头孢吡肟 (2g q8h) 或 美罗培南 (1g q8h)】+【万古霉素 (查 TDM)】；② 若为重症 HAP/VAP 或基线肾功差，优选【抗铜绿 β-内酰胺（美罗培南 / 哌拉西林他唑巴坦 / 头孢吡肟）】+【利奈唑胺 (600mg q12h)】（肺泡穿透极佳且无肾毒性叠加！）。',
+    alternatives: '老年/肾损高危非肺炎混合感染：美罗培南/头孢吡肟 + 替考拉宁（高负荷）或达托霉素（仅限血流/心内膜炎，肺炎禁用！）。',
+    pitfalls: '🚨 ICU 最高频肾毒陷阱：尽量避免【万古霉素 + 哌拉西林/他唑巴坦】联用（AKI 发生率较联用头孢吡肟/美罗培南升高 2–3 倍！）；48–72 h 鼻拭子/下呼吸道 MRSA 阴性应及时停用抗 MRSA 药！',
+    drugIds: ['meropenem', 'cefepime', 'vancomycin', 'linezolid', 'teicoplanin', 'daptomycin', 'piperacillin-tazobactam'],
+    references: [
+      'Surviving Sepsis Campaign 脓毒症指南 (2021)',
+      'ATS/IDSA HAP/VAP 临床实践指南'
+    ]
+  },
+  {
+    id: 'poly-ia-aspiration',
+    name: '腹腔 / 胆道 / 吸入性肺炎 (需氧 G- + 厌氧菌 ± 肠球菌)',
+    englishName: 'Polymicrobial Intra-Abdominal / Biliary / Aspiration Infection',
+    keywords: 'hunhe gongsheng fuqiang dandao xiruxing yanyangjun 混合 共生 腹腔 胆道 吸入性肺炎 厌氧菌',
+    category: 'polymicrobial',
+    urgency: 'caution',
+    firstLine: '🔥 推荐【单药广谱覆盖（无需再加甲硝唑！）】：美罗培南、亚胺培南、厄他培南、哌拉西林/他唑巴坦、头孢哌酮/舒巴坦或替加环素（复杂腹腔耐药菌）；若选【头孢曲松 / 头孢他啶 / 头孢吡肟 / 左氧氟沙星】，才需联用【甲硝唑 (0.5g q8h)】！',
+    alternatives: '合并重症休克、胆道支架/既往肝胆手术或免疫抑制：需覆盖肠球菌（哌拉西林他唑巴坦、亚胺培南或加万古霉素/替考拉宁）；若伴消化道穿孔/重症胰腺炎需评估联用棘白菌素覆盖念珠菌。',
+    pitfalls: '🚨 经典重复用药错误：【美罗培南 / 亚胺培南 / 哌拉西林他唑巴坦 / 头孢哌酮舒巴坦 / 莫西沙星 / 替加环素】本身已强效覆盖脆弱拟杆菌等厌氧菌，切勿画蛇添足再联用甲硝唑（除合并暴发性艰难梭菌感染 CDI 外）！',
+    drugIds: ['piperacillin-tazobactam', 'meropenem', 'cefoperazone-sulbactam', 'ertapenem', 'ceftriaxone', 'cefepime', 'metronidazole', 'tigecycline'],
+    references: [
+      'SIS/IDSA 复杂腹腔感染诊治指南',
+      '国家抗微生物治疗指南 (第3版)'
+    ]
+  },
+  {
+    id: 'poly-viral-aspergillus',
+    name: '重症流感 / 新冠合并肺曲霉 (IAPA / CAPA) ± 继发 MRSA',
+    englishName: 'Influenza / COVID-19-Associated Pulmonary Aspergillosis + Bacterial Superinfection',
+    keywords: 'iapa capa liugan xinguan qumei mrsa 流感 新冠 曲霉 混合 共生 继发感染',
+    category: 'polymicrobial',
+    urgency: 'danger',
+    firstLine: '🔥 三线协同：①【抗病毒】：流感用奥司他韦或静脉帕拉米韦；新冠早期高危用 Paxlovid/先诺欣；②【抗曲霉】：伏立康唑（查 TDM）或 艾沙康唑（肾损/QTc延长优选）；③【继发坏死性细菌肺炎】：高度警惕 MRSA/金葡菌/肺链，经验期加利奈唑胺（抑制 PVL 毒素！）或万古霉素 + 抗 G- β-内酰胺。',
+    alternatives: '若新冠患者正在服用 Paxlovid / 先诺欣（含利托那韦）且同时确诊曲霉：抗曲霉改用【两性霉素 B 脂质体】避开 CYP3A4 致命相互作用！',
+    pitfalls: '🚨 致命相互作用：利托那韦 (Paxlovid/先诺欣) 与伏立康唑严禁联用！另外，重症甲流患者出现咯血、空洞、休克急剧恶化时，务必同时排查 IAPA（查 BALF GM）和产 PVL 毒素 MRSA 坏死性肺炎！',
+    drugIds: ['oseltamivir', 'peramivir', 'nirmatrelvir-ritonavir', 'voriconazole', 'isavuconazole', 'liposomal-amphotericin-b', 'linezolid', 'vancomycin'],
+    references: [
+      'ECMM/ISHAM CAPA 诊断与管理共识',
+      '欧洲 IAPA (流感相关肺曲霉病) 专家共识'
+    ]
+  },
+  {
+    id: 'poly-aspergillus-mucor',
+    name: '侵袭性曲霉 + 毛霉双真菌混合感染',
+    englishName: 'Aspergillus + Mucorales Co-infection',
+    keywords: 'qumei maomei shuangzhenjun hunhe 曲霉 毛霉 双真菌 混合 共生 血液病',
+    category: 'polymicrobial',
+    urgency: 'danger',
+    firstLine: '🔥 一箭双雕覆盖双真菌一线方案：【高剂量两性霉素 B 脂质体 (L-AmB 5–10 mg/kg q24h)】+ 积极外科清创！待病情稳定后序贯【艾沙康唑 (康新博)】或【泊沙康唑（静脉/肠溶片）】。',
+    alternatives: '严重肾功能不全无法耐受 L-AmB 时，直接一线启动【艾沙康唑（无环糊精）】或【泊沙康唑肠溶片】；危重挽救可评估 L-AmB + 艾沙康唑/泊沙康唑联合。',
+    pitfalls: '🚨 严禁单用伏立康唑或棘白菌素（卡泊芬净/米卡芬净）！伏立康唑虽治曲霉但对毛霉完全无效，且长期伏立康唑暴露本身就是诱发突破性毛霉病的高危因素！',
+    drugIds: ['liposomal-amphotericin-b', 'isavuconazole', 'posaconazole'],
+    references: [
+      'ECMM/MSG 毛霉病全球诊治指南',
+      'IDSA 曲霉病诊治指南'
+    ]
+  },
+  {
+    id: 'poly-bacteria-candida',
+    name: '重症细菌 + 侵袭性念珠菌混合感染 (穿孔/胰腺炎/导管)',
+    englishName: 'Bacterial + Invasive Candida Co-infection',
+    keywords: 'xijun nianzhujun hunhe gongsheng 细菌 念珠菌 混合 共生 穿孔 胰腺炎 导管',
+    category: 'polymicrobial',
+    urgency: 'danger',
+    firstLine: '🔥 广谱抗细菌方案（如美罗培南 / 哌拉西林他唑巴坦 / 头孢哌酮舒巴坦）联合【棘白菌素（卡泊芬净 或 米卡芬净）】，同时务必在 24–48 h 内完成【感染源控制（手术清创/充分引流/拔除中心静脉导管）】！',
+    alternatives: '血培养转阴、血流动力学稳定且药敏证实白念/热带念珠菌敏感后，可降阶梯为【氟康唑】；若为尿路细菌+念珠菌共存，抗真菌应选【氟康唑】而非棘白菌素。',
+    pitfalls: '⚠️ 棘白菌素几乎无肾毒性且相互作用极少，与万古霉素/多黏菌素等抗耐药菌药联用非常安全；但痰液/气道分泌物培养出念珠菌 99% 为定植，切勿仅凭痰培养念珠菌盲目上抗真菌药！',
+    drugIds: ['caspofungin', 'micafungin', 'fluconazole', 'meropenem', 'piperacillin-tazobactam', 'cefoperazone-sulbactam'],
+    references: [
+      'IDSA 念珠菌病临床实践指南',
+      '中国成人念珠菌病诊断与治疗专家共识 (2020)'
+    ]
+  },
+  {
+    id: 'poly-pjp-cmv',
+    name: '免疫抑制混合肺炎 (PJP + CMV ± 曲霉/细菌 共存)',
+    englishName: 'Immunocompromised Polymicrobial Pneumonia (PJP + CMV ± Aspergillus)',
+    keywords: 'pjp cmv qumei mianyiyizhi 肺孢子菌 巨细胞病毒 免疫抑制 移植 混合 共生',
+    category: 'polymicrobial',
+    urgency: 'danger',
+    firstLine: '🔥 精准联合：①【PJP】：高剂量复方磺胺甲噁唑 (TMP 15–20 mg/kg/日) + 低氧血症 (PaO2 <70) 联用糖皮质激素；②【CMV 肺炎】：静脉更昔洛韦 (5 mg/kg q12h 诱导)；③ 若合并曲霉再加【艾沙康唑 / 伏立康唑】。',
+    alternatives: '若出现严重粒细胞缺乏/血小板骤降：CMV 换用膦甲酸钠，或评估 PJP 减量/替代方案，必要时予 G-CSF 升白支持。',
+    pitfalls: '🚨 重大毒性叠加预警：【TMP-SMX + 更昔洛韦】联用导致【重度骨髓抑制（粒缺/血小板减少）】风险极高，必须每 2–3 天复查血常规、血钾与肾功能！同时严防激素治疗 PJP 期间诱发继发曲霉或细菌感染！',
+    drugIds: ['tmp-smx', 'ganciclovir', 'isavuconazole', 'voriconazole', 'caspofungin'],
+    references: [
+      'ECIL 血液病/移植患者混合肺部感染指南',
+      'Sanford Guide 热病 (第54版)'
     ]
   }
 ];

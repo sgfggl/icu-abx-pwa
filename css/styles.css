@@ -1064,6 +1064,88 @@ html, body {
   color: var(--text-subtle);
 }
 
+/* Multi-pathogen Combiner */
+.combo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  margin-bottom: 10px;
+}
+
+.combo-toggle-btn {
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-soft-text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.combo-toggle-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.combo-summary-card {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 13px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.combo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.combo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+}
+
+.pathogen-select-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pathogen-select-btn.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.pathogen-card.is-picked {
+  border-color: var(--primary);
+  border-width: 1.5px;
+}
+
 /* Bottom Navigation */
 .bottom-nav {
   position: fixed;
